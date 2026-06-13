@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordenar Valores</title>
+
+    <script src="ordenando.js" defer></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .add {
+            background: #6eb47e;
+            color: white;
+        }
+
+        .sort {
+            background: #7598bc;
+            color: white;
+        }
+
+        .shuffle {
+            background: #8e9fae;
+            color: white;
+        }
+
+        ul {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Ordenar Valores</h2>
+
+    <input type="number" id="valor">
+
+    <button class="add" onclick="add()">Adicionar</button>
+
+    <select id="algoritimo">
+        <option selected>Bubble Sort</option>
+        <option>Selection Sort</option>
+        <option>Quick Sort</option>
+    </select>
+
+    <button class="sort" onclick="ordenar()">Ordenar</button>
+    <button class="shuffle" onclick="misturar()">Misturar</button>
+
+    <ul id="valores"></ul>
+
+</div>
+
+</body>
+</html>

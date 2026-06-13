@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br" function="preencherCatalogo()">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Receitas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        #pnlCatalogo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+    </style>
+</head>
+
+<body class="container-fluid bg-warning" onload="preencherCatalogo()">
+    <h1 class="text-center py-3">Catálogo de Receitas</h1>
+
+    <div id="pnlCatalogo"></div>
+    
+    <script>
+        const receitas = [
+            {
+                titulo: "Bolo Pão de Queijo",
+                imagem: "bolo.png",
+                ingredientes: ["3 xícara de polvilho", "1 xícara de óleo", "1 xíara de leite", "150g de queijo parmesão", "3 ovos", "1 colher (café) de sal", "1 colher (sopa) de fermento em pó."],
+                preparo: `
+                    <h6><strong>Modo de Preparo</strong></h6>
+                    <ol>
+                        <li>Misture os ingredientes líquidos, fermento, açúcar e sal.</li>
+                        <li>Adicione a farinha aos poucos e sove até obter uma massa lisa.</li>
+                        <li>Deixe descansar até dobrar de volume.</li>
+                        <li>Modele os pães e deixe crescer novamente.</li>
+                        <li>Pincele com gema ou leite e asse a 180°C por 30 a 40 minutos.</li>
+                    </ol>`
+
+            },
+            {
+                titulo: "Pão Caseiro",
+                imagem: "pao.png",
+                ingredientes: ["Farinha", "Fermento", "Água", "Sal"],
+                preparo: `
+                    <h6><strong>Modo de Preparo</strong></h6>
+                    <ol>
+                        <li>Preaqueça o forno a 180°C e unte a forma com óleo.</li>
+                        <li>Bata no liquidificador os ovos, o leite e o óleo.</li>
+                        <li>Misture o líquido ao polvilho e ao queijo.</li>
+                        <li>Adicione o fermento e mexa delicadamente.</li>
+                        <li>Asse a 180°C por aproximadamente 30 minutos.</li>
+                    </ol>`
+            },
+            {
+                titulo: "Panqueca",
+                imagem: "panqueca.png",
+                ingredientes: ["Farinha", "Ovo", "Leite", "Sal"],
+                preparo: `
+                    <h6><strong>Modo de Preparo</strong></h6>
+                    <ol>
+                        <li>Misture os ingredientes até formar uma massa homogênea.</li>
+                        <li>aqueça a frigideira e adicione um pouco de óleo.</li>
+                        <li>Despeje a massa na frigideira e frite até que a borda esteja dourada.</li>
+                        <li>Gire e frite o outro lado até que esteja pronto.</li>
+                    </ol>`
+            }
+        ];
+        
+        function getListaIngredientes(receita) {
+            let texto = "<ul>";
+            
+            texto += receita.ingredientes
+                .map(item =>`<li>${item}</li>`)
+                .reduce((a,b) => a+b, "");
+            
+            texto += "</ul>";
+
+            return texto
+        }
+
+        function getCard(receita) {
+            return `
+                <div class="card" style="width: 250px">
+                    <img src="${receita.imagem}" class="card-img-top">
+
+                <div class="card-body">
+                    <h5 class="card-title">${receita.titulo}</h5>
+
+                    <div class="card-text">
+                        ${getListaIngredientes(receita)}
+                        <hr>
+                        ${receita.preparo}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function preencherCatalogo() {
+        let pnlCatalogo = document.getElementById("pnlCatalogo");
+
+        let texto = receitas
+            .map(receita => getCard(receita))
+            .reduce((a, b) => a + b, "");
+
+        pnlCatalogo.innerHTML = texto;
+    }
+    </script>
+    
+</body>
+</html>
